@@ -3,9 +3,27 @@
 > 面向 **Claude Code / Cursor / Codex 重度开发者** 与 **AI 4K 漫剧 / Seedance 视频创作者** 的开源排障指南与成本测算工具。
 > 所有报错复现、cURL 参数、单分组密钥方案与耗时数据均来自真实生产环境压测，开箱即用。
 
-- 在线交互版（免部署、内置 AI 成本与混用计算器 + 报错一键排查）：[Wander AI 免费工具站（tool.wanderai.shop）](https://tool.wanderai.shop)
+- 在线交互版（免部署、内置 AI 成本与混用计算器 + 26 篇排障指南库）：[Wander AI 免费工具站（tool.wanderai.shop）](https://tool.wanderai.shop) ｜ [26 篇在线指南总目录](https://tool.wanderai.shop/guides/)
 - 个人与团队 AI 订阅方案（Claude Pro / Claude Ultra 200 美元档 / ChatGPT Plus & Pro）：[Wander AI 订阅直达站（www.wanderai.shop）](https://www.wanderai.shop)
 - 多模型 API 聚合中转控制台（Claude / Codex / 4K 出图 / Seedance 视频）：[Wander AI API 控制台（wanderai.ccodes.dev）](https://wanderai.ccodes.dev/register)
+
+---
+
+## 本仓库开箱即用脚本与文档（v1.0.0）
+
+| 文件路径 | 用途说明 | 运行环境 |
+| :--- | :--- | :--- |
+| [`scripts/check_api_health.py`](scripts/check_api_health.py) | 零第三方依赖 API 全面诊断工具：一键检测 `/v1/models` 连通性、多次延迟测速、单分组 Key / `403` 排查、4K `<=3840` 尺寸校验 | Python 3.8+（标准库） |
+| [`scripts/smart_retry_client.py`](scripts/smart_retry_client.py) | 生产级 OpenAI / Anthropic 兼容重试客户端模板：指数退避 + Jitter + `Retry-After` + 180 秒 4K 出图超时兜底（内置 `--selftest`） | Python 3.8+（标准库） |
+| [`scripts/comic_4k_edits.sh`](scripts/comic_4k_edits.sh) | 4K AI 漫剧参考图锁定一键调用脚本（强走 `/v1/images/edits` + `2160x3840` 防变脸） | Linux / macOS Bash |
+| [`scripts/comic_4k_edits.ps1`](scripts/comic_4k_edits.ps1) | Windows 原生 4K AI 漫剧参考图锁定调用脚本（`.NET HttpClient` 原生兼容 PowerShell 5.1） | Windows PowerShell 5.1+ |
+| [`docs/error-codes-cheatsheet.md`](docs/error-codes-cheatsheet.md) | 常见 HTTP `400 / 403 / 429 / 502` 报错速查总表与在线专题直达 | Markdown |
+
+### 热门在线专题直达（26 篇完整库见 [tool.wanderai.shop/guides/](https://tool.wanderai.shop/guides/)）
+
+- **报错排查**：[4K `size <= 3840` 修复](https://tool.wanderai.shop/guides/size-3840-error) · [Claude Code `403 model_unavailable`](https://tool.wanderai.shop/guides/claude-code-403-model-unavailable) · [`X-Substation-Group` 单分组解法](https://tool.wanderai.shop/guides/x-substation-group-header) · [4K 漫剧参考图防变脸](https://tool.wanderai.shop/guides/ai-comic-4k-character-drift) · [OpenAI `429` 限流重试](https://tool.wanderai.shop/guides/openai-429-rate-limit-fix)
+- **成本选型**：[Claude Pro vs API 账单对比](https://tool.wanderai.shop/guides/claude-pro-vs-api-cost) · [Claude Ultra 200 美元档值不值](https://tool.wanderai.shop/guides/claude-ultra-200-worth-it) · [Seedance 视频 API 价格拆解](https://tool.wanderai.shop/guides/seedance-video-api-pricing) · [按张 vs Token 生图算账](https://tool.wanderai.shop/guides/token-vs-per-image-pricing)
+- **客户端接入**：[Claude Code 配置教程](https://tool.wanderai.shop/guides/claude-code-setup-guide) · [Cursor 自定义 API 指南](https://tool.wanderai.shop/guides/cursor-api-setup-guide) · [Cherry Studio 接入](https://tool.wanderai.shop/guides/cherry-studio-api-setup) · [Dify 自定义模型接入](https://tool.wanderai.shop/guides/dify-custom-model-setup)
 
 ---
 
